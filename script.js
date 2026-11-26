@@ -839,48 +839,4 @@
 
         renderizarNotas();
     })();
-
-    /* =========================================================
-       CERTIFICADO / PDF (seção final)
-       Monta o texto do certificado com nome, nota do quiz e
-       ação do plano, e abre a janela de impressão.
-       ========================================================= */
-    (function certificado() {
-        var botao = document.getElementById('pdfButton');
-        var saida = document.getElementById('certificadoImpressao');
-        var campoNome = document.getElementById('nomePessoa');
-        if (!botao || !saida) return;
-
-        function montarTexto() {
-            var nome = campoNome ? limparTexto(campoNome.value) : '';
-            var quiz = salvar.ler(CHAVE_QUIZ, null);
-            var plano = salvar.ler(CHAVE_PLANO, null);
-
-            var partes = ['Certificado · ' + (nome || 'Participante') + ' participou das atividades da ODS 4 - Educação de Qualidade'];
-            if (quiz && typeof quiz.acertos === 'number') {
-                partes.push('com ' + quiz.acertos + ' de 6 acertos no quiz');
-            } else {
-                partes.push('com quiz ainda não respondido');
-            }
-            var titulo = null;
-            if (plano && typeof plano.acaoId === 'string') {
-                for (var i = 0; i < ACOES.length; i++) {
-                    if (ACOES[i].id === plano.acaoId) { titulo = ACOES[i].titulo; break; }
-                }
-            }
-            partes.push(titulo ? 'e plano de ação: ' + titulo : 'e plano de ação ainda não criado');
-            saida.textContent = partes.join(', ') + '.';
-        }
-
-        botao.addEventListener('click', function () {
-            montarTexto();
-            anunciar('Certificado pronto. Abrindo a janela de impressão.');
-            window.print();
-        });
-
-        // Garante o texto do certificado também se a pessoa imprimir direto.
-        window.addEventListener('beforeprint', function () {
-            if (!saida.textContent) montarTexto();
-        });
-    })();
 })();

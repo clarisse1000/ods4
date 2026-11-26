@@ -558,28 +558,6 @@ input[type="text"], select {
 .recursos-acessibilidade article > span { font-size: 2rem; }
 .recursos-acessibilidade h3 { font-size: 1.4rem; }
 .recursos-acessibilidade p { line-height: 1.6; }
-/* ---------- PDF ---------- */
-.pdf-secao { background: var(--amarelo); color: #121212; }
-.pdf-secao .cabecalho-secao h2 span, .pdf-secao h2 span { display: block; color: var(--vermelho); }
-.pdf-secao h2 { margin: 0 0 1.5rem; font-size: clamp(2.8rem, 6vw, 5.6rem); letter-spacing: -.08em; line-height: .86; }
-.pdf-conteudo { display: grid; grid-template-columns: 1fr .75fr; align-items: center; gap: 8vw; }
-.pdf-conteudo p { max-width: 520px; line-height: 1.7; }
-.pdf-conteudo label { display: block; margin: 1.5rem 0 .5rem; font-size: .66rem; }
-.pdf-conteudo input { background: #fff; color: #121212; border-color: #121212; box-shadow: 4px 4px 0 #121212; }
-.status-pdf { font-size: .66rem; }
-.folha { min-height: 430px; padding: 2rem; background: #fff; color: #121212; border: 3px solid #121212; box-shadow: 12px 12px 0 #121212; transform: rotate(4deg); transition: transform .2s ease; }
-.folha:hover { transform: rotate(0deg); }
-.folha-topo { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .6rem; font-weight: 800; }
-.folha-numero { display: block; margin: 3.5rem 0 2rem; color: #c5192d; font-size: 10rem; line-height: .7; }
-.folha-etiqueta { font-size: .66rem; }
-.folha h3 { font-size: 3rem; letter-spacing: -.08em; line-height: .85; }
-.linhas { display: grid; gap: .5rem; margin: 2.5rem 0; }
-.linhas i { display: block; height: 8px; background: #e1ddd6; }
-.linhas i:nth-child(2) { width: 75%; }
-.linhas i:nth-child(3) { width: 90%; }
-.linhas i:nth-child(4) { width: 55%; }
-.folha small { display: block; padding-top: 1rem; border-top: 2px solid #121212; font-family: var(--mono); font-size: .56rem; text-transform: uppercase; }
-.certificado-impressao { display: none; }
 /* ---------- Rodapé ---------- */
 .rodape {
     display: grid;
@@ -664,17 +642,4 @@ input[type="text"], select {
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
-}
-/* ---------- Impressão / PDF ---------- */
-@media print {
-    .topo, .barra-acessibilidade, .skip-link, .video-area, .hero-acoes, .faixa, .chamada,
-    .quiz-secao, .plano-form, .folha, .pdf-secao button, .pdf-secao label, .pdf-secao input,
-    .plano-resumo .resultado-acoes, .rodape a, #muralForm, .nota-apagar { display: none !important; }
-    body { background: #fff; color: #000; font-size: 12pt; }
-    .secao, .hero { padding: 1rem 0 !important; }
-    .cartao, .proposta, .plano-resumo, .nota { box-shadow: none; border: 2px solid #000; background: #fff !important; color: #000 !important; }
-    .transcricao-texto { max-height: none; overflow: visible; }
-    .transcricao > *:not(summary) { display: block !important; }
-    .plano-layout { grid-template-columns: 1fr; }
-    .certificado-impressao { display: block; padding: 1rem; border: 2px solid #000; font-size: 13pt; }
 }
